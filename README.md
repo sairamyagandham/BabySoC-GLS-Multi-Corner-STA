@@ -72,7 +72,6 @@ gls_sta_task/
 ├── pre_synth_sim.out
 ├── pre_synth_sim.vcd
 ├── post_synth_sim.out
-├── post_synth_sim.vcd
 
 ```
 
