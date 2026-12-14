@@ -31,26 +31,35 @@ The work includes comparing pre-synthesis RTL and post-synthesis GLS waveforms, 
 ## 3. Project Directory Structure
 
 ```text
-BabySoC-GLS-Multi-Corner-STA/
+gls_sta_task/
 │
 ├── README.md
 │
-├── Handwritten/
-│   └── BabySoc gls and sta.pdf
-│
 ├── images/
-│   ├── reference_13_corners.png
-│   ├── custom_13_corners.png
-│   ├── setup_slack_comparison.png
-│   ├── hold_slack_comparison.png
-│   ├── wns_comparison.png
-│   └── tns_comparison.png
-│
+│   ├── plot_setup_slack.png
+│   ├── plot_hold_slack.png
+│   ├── plot_wns.png
+│   └── plot_tns.png
 ├── waveforms/
 │   ├── rtl_startup.png
 │   ├── gls_startup.png
 │   ├── rtl_checkpoint.png
 │   └── gls_checkpoint.png
+│
+├── libs/
+│   ├── sky130_fd_sc_hd__tt_025C_1v80.lib
+│   ├── sky130_fd_sc_hd__ss_100C_1v60.lib
+│   ├── sky130_fd_sc_hd__ss_100C_1v40.lib
+│   ├── sky130_fd_sc_hd__ss_n40C_1v76.lib
+│   ├── sky130_fd_sc_hd__ss_n40C_1v44.lib
+│   ├── sky130_fd_sc_hd__ss_n40C_1v40.lib
+│   ├── sky130_fd_sc_hd__ss_n40C_1v35.lib
+│   ├── sky130_fd_sc_hd__ss_n40C_1v28.lib
+│   ├── sky130_fd_sc_hd__ff_n40C_1v56.lib
+│   ├── sky130_fd_sc_hd__ff_n40C_1v65.lib
+│   ├── sky130_fd_sc_hd__ff_n40C_1v76.lib
+│   ├── sky130_fd_sc_hd__ff_100C_1v65.lib
+│   └── sky130_fd_sc_hd__ff_100C_1v95.lib
 │
 ├── reports/
 │   ├── ss_n40C_1v35_hold.rpt
@@ -67,18 +76,24 @@ BabySoC-GLS-Multi-Corner-STA/
 │   ├── vsdbabysoc_custom.sdc
 │   └── vsdbabysoc_ref.sdc
 │
-└── src/
-    ├── avsddac_bb.v
-    ├── avsdpll_sta.lib
-    ├── synth.ys
-    ├── vsdbabysoc.gls.v
-    ├── vsdbabysoc.synth.v
-    └── vsdbabysoc_rtl_for_synth.v
+├── src/
+│   ├── avsddac_bb.v
+│   ├── avsdpll_sta.lib
+│   ├── synth.ys
+│   ├── vsdbabysoc.gls.v
+│   ├── vsdbabysoc.synth.v
+│   └── vsdbabysoc_rtl_for_synth.v
+│
+├── pre_synth_sim.out
+├── pre_synth_sim.vcd
+├── post_synth_sim.out
+├── post_synth_sim.vcd
+
 ```
 
 ## 4. GLS and STA Flow
 
-<img width="1600" height="1366" alt="Block diagram" src="https://github.com/user-attachments/assets/f6bb0b67-2fae-4595-a670-76ee9958a11d" />
+<img width="486" height="392" alt="blockdiagram" src="https://github.com/user-attachments/assets/9b12f9ce-a9d9-483b-bb7a-1ea6b5da071a" />
 
 The complete six-page handwritten documentation includes:
 
@@ -89,20 +104,21 @@ The complete six-page handwritten documentation includes:
 - Temperature inversion explanation
 - Conclusion
 
-**Handwritten Notes – Complete PDF**
+### Handwritten Notes – Complete Documentation
 
-<img width="870" height="1280" alt="page1" src="https://github.com/user-attachments/assets/bd41a29b-501e-4fc0-bbcc-91aef3fecdf2" />
+<img width="1001" height="1280" alt="page1" src="https://github.com/user-attachments/assets/555097e6-590c-4deb-8340-0868c1ba74a8" />
 
-<img width="828" height="1280" alt="page 2" src="https://github.com/user-attachments/assets/4a0d4a79-a725-4d55-a4d1-b1860924327c" />
+<img width="984" height="1280" alt="page2" src="https://github.com/user-attachments/assets/17bd8e6b-994b-4fcb-9cef-fd4cb9d4ba7e" />
 
-<img width="865" height="1280" alt="page 3" src="https://github.com/user-attachments/assets/a0842446-2fd8-47b2-b7a7-1e5854996aa9" />
+<img width="884" height="1280" alt="page3" src="https://github.com/user-attachments/assets/780150cf-a3a2-466f-8649-f75188322f2e" />
 
-<img width="870" height="1280" alt="page 4" src="https://github.com/user-attachments/assets/63cb46c0-11a8-417a-9823-3409528d326e" />
+<img width="884" height="1280" alt="page4" src="https://github.com/user-attachments/assets/3f3d453e-ac73-47b5-9134-838ec8d8a44c" />
 
-<img width="876" height="1280" alt="page 5" src="https://github.com/user-attachments/assets/3c0cef8b-5658-4c78-9c9c-e52c3d3f29e9" />
+<img width="883" height="1280" alt="page5" src="https://github.com/user-attachments/assets/7961d4eb-3241-42b7-870d-b0cf80f86bbe" />
 
-<img width="897" height="1280" alt="page 6" src="https://github.com/user-attachments/assets/ebe3ec7f-87c5-4645-b8a2-1003b38bf79e" />
+<img width="887" height="1280" alt="page6" src="https://github.com/user-attachments/assets/71fad1e5-4902-4f0c-8cad-0dce1ebc285a" />
 
+<img width="881" height="1280" alt="page7" src="https://github.com/user-attachments/assets/bc50ae6f-f1c8-4df8-9658-9553321242da" />
 
 ## 5. Gate-Level Simulation
 
@@ -112,21 +128,21 @@ Pre-synthesis RTL and post-synthesis GLS simulations were performed. The wavefor
 
 ### 5.1 RTL Simulation – Startup
 
-<img width="1920" height="923" alt="rtl_startup_0_500ns" src="https://github.com/user-attachments/assets/efce8279-5857-44fa-acf5-1381a999f089" />
+<img width="1920" height="923" alt="rtl_startup_0_500ns" src="https://github.com/user-attachments/assets/1fe62956-93b6-4ec7-bf18-e5e9058d0abd" />
 
 ### 5.2 GLS – Startup
 
-<img width="1920" height="923" alt="gls_startup_0_500ns" src="https://github.com/user-attachments/assets/b37b8ff9-8721-4e2a-9b7f-54014f36e903" />
+<img width="1920" height="923" alt="gls_startup_0_500ns" src="https://github.com/user-attachments/assets/7ba3fcc5-8c22-41a6-b40c-6940c514ca8f" />
 
 At the beginning of simulation, some internal signals show unknown (`X`) values because registers may not yet have received valid initialization or reset values.
 
 ### 5.3 RTL Simulation – Checkpoint at 69.25 µs
 
-<img width="1920" height="923" alt="rtl_checkpoint_69_25us" src="https://github.com/user-attachments/assets/a2050a6b-bc9f-4c96-96a5-a836fda4458b" />
+<img width="1920" height="923" alt="rtl_checkpoint_69_25us" src="https://github.com/user-attachments/assets/e9df46f5-a5a0-430d-bdbb-a53d8bf6d773" />
 
 ### 5.4 GLS – Checkpoint at 69.25 µs
 
-<img width="1920" height="923" alt="gls_checkpoint_69_25us" src="https://github.com/user-attachments/assets/8f7f72af-6242-4ded-ae32-aed5280b7d5b" />
+<img width="1920" height="923" alt="gls_checkpoint_69_25us" src="https://github.com/user-attachments/assets/7911f83d-45f5-4d59-826d-085c20518ee3" />
 
 ### 5.5 RTL vs GLS Comparison
 
@@ -144,7 +160,7 @@ Checkpoint time: **69.25 µs**
 The reference SDC contains only the clock constraint:
 
 ```tcl
-create_clock -name core_clock -period 10 [get_pins pll/CLK]
+create_clock -name clk -period 10 [get_pins pll/CLK]
 ```
 
 No additional clock uncertainty or input/output delay constraints are applied.
@@ -160,7 +176,21 @@ The following timing parameters were recorded:
 
 ### Reference 13-Corner Results
 
-<img width="1920" height="923" alt="reference_13_corners" src="https://github.com/user-attachments/assets/a4aaaf45-6609-48d3-b3e5-3d1d84daf9b0" />
+| PVT Corner | Worst Setup Slack (ns) | Worst Hold Slack (ns) | WNS (ns) | TNS |
+|---|---:|---:|---:|---:|
+| `tt_025C_1v80` | 1.0553 | 0.3096 | 0.0000 | 0.0000 |
+| `ss_100C_1v60` | -6.7084 | 0.6420 | -6.7084 | -3041.7749 |
+| `ss_100C_1v40` | -14.3104 | 0.9053 | -14.3104 | -8224.8328 |
+| `ss_n40C_1v76` | -5.3878 | 0.5038 | -5.3878 | -2407.8523 |
+| `ss_n40C_1v44` | -24.1904 | 0.9909 | -24.1904 | -15064.0521 |
+| `ss_n40C_1v40` | -29.4877 | 1.1249 | -29.4877 | -18539.4043 |
+| `ss_n40C_1v35` | -39.0939 | 1.3475 | -39.0939 | -25131.9223 |
+| `ss_n40C_1v28` | -61.3374 | 1.8296 | -61.3374 | -41116.8851 |
+| `ff_n40C_1v56` | 0.3267 | 0.2915 | 0.0000 | 0.0000 |
+| `ff_n40C_1v65` | 1.7807 | 0.2551 | 0.0000 | 0.0000 |
+| `ff_n40C_1v76` | 3.0685 | 0.2243 | 0.0000 | 0.0000 |
+| `ff_100C_1v65` | 2.9702 | 0.2491 | 0.0000 | 0.0000 |
+| `ff_100C_1v95` | 4.5516 | 0.1960 | 0.0000 | 0.0000 |
 
 ## 7. Hand Prediction – Focus Corner
 
@@ -208,25 +238,39 @@ H_{custom}=H_{ref}-U_{hold}
 \boxed{+1.327522\ ns}
 \]
 
-The handwritten calculations and expected setup-slack graph are included in the six-page handwritten PDF.
+The handwritten calculations and expected setup-slack graph are included in the handwritten documentation.
 
 ## 8. Custom Static Timing Analysis
 
 The custom SDC uses the following constraints:
 
 ```tcl
-create_clock -name core_clock -period 10.75 [get_pins pll/CLK]
+create_clock -name clk -period 10.75 [get_pins pll/CLK]
 
-set_clock_uncertainty -setup 0.20 [get_clocks core_clock]
+set_clock_uncertainty -setup 0.20 [get_clocks clk]
 
-set_clock_uncertainty -hold 0.02 [get_clocks core_clock]
+set_clock_uncertainty -hold 0.02 [get_clocks clk]
 ```
 
 Custom STA was performed across all 13 PVT corners.
 
 ### Custom 13-Corner Results
 
-<img width="1920" height="923" alt="custom_13_corners" src="https://github.com/user-attachments/assets/918632ce-3bc2-4b5c-972f-c49e1d7acf6e" />
+| PVT Corner | Worst Setup Slack (ns) | Worst Hold Slack (ns) | WNS (ns) | TNS |
+|---|---:|---:|---:|---:|
+| `tt_025C_1v80` | 1.6053 | 0.2896 | 0.0000 | 0.0000 |
+| `ss_100C_1v60` | -6.1584 | 0.6220 | -6.1584 | -2609.0632 |
+| `ss_100C_1v40` | -13.7604 | 0.8853 | -13.7604 | -7760.1301 |
+| `ss_n40C_1v76` | -4.8378 | 0.4838 | -4.8378 | -1996.6938 |
+| `ss_n40C_1v44` | -23.6404 | 0.9709 | -23.6404 | -14564.0965 |
+| `ss_n40C_1v40` | -28.9377 | 1.1049 | -28.9377 | -18039.4150 |
+| `ss_n40C_1v35` | -38.5439 | 1.3275 | -38.5439 | -24632.1058 |
+| `ss_n40C_1v28` | -60.7874 | 1.8096 | -60.7874 | -40564.0833 |
+| `ff_n40C_1v56` | 0.8767 | 0.2715 | 0.0000 | 0.0000 |
+| `ff_n40C_1v65` | 2.3307 | 0.2351 | 0.0000 | 0.0000 |
+| `ff_n40C_1v76` | 3.6185 | 0.2043 | 0.0000 | 0.0000 |
+| `ff_100C_1v65` | 3.5202 | 0.2291 | 0.0000 | 0.0000 |
+| `ff_100C_1v95` | 5.1016 | 0.1760 | 0.0000 | 0.0000 |
 
 ## 9. Reference vs Custom STA – Graphical Comparison
 
@@ -234,21 +278,23 @@ Four comparison graphs were generated using the reference and custom STA results
 
 ### Graph 1 – Worst Setup Slack vs PVT Corner
 
-<img width="1920" height="923" alt="plot_setup_slack" src="https://github.com/user-attachments/assets/f648a5e8-c3be-4583-b64d-a389bca21854" />
+<img width="1650" height="750" alt="plot_setup_slack" src="https://github.com/user-attachments/assets/90e2ce41-65a0-47a5-82dc-cb6f36977edb" />
 
 ### Graph 2 – Worst Hold Slack vs PVT Corner
 
-<img width="1920" height="923" alt="plot_hold_slack" src="https://github.com/user-attachments/assets/08864030-ebae-43da-ae9e-fdc4f2615a4a" />
+<img width="1650" height="750" alt="plot_hold_slack" src="https://github.com/user-attachments/assets/6b46f5cd-f895-4e7c-bda9-0b0db64aab6d" />
 
 ### Graph 3 – WNS vs PVT Corner
 
-<img width="1920" height="923" alt="plot_wns" src="https://github.com/user-attachments/assets/4bd4b5b0-4da6-4b2c-892a-7c3a2e8f82ba" />
+<img width="1650" height="750" alt="plot_wns" src="https://github.com/user-attachments/assets/7f513540-1fd9-4521-98c3-3c6d3eeafe65" />
 
 ### Graph 4 – TNS vs PVT Corner
 
-<img width="1920" height="923" alt="plot_tns" src="https://github.com/user-attachments/assets/8a6baacb-9382-4a6f-986b-496c2babcf5b" />
+<img width="1650" height="750" alt="plot_tns" src="https://github.com/user-attachments/assets/811a9cd7-8021-4ade-b030-dabb0a89042e" />
 
 These graphs compare the reference and custom timing results across all 13 PVT corners.
+
+The custom setup slack improves by 0.55 ns at every corner, while hold slack changes by -0.02 ns due to the applied uncertainty.
 
 ## 10. Prediction vs Actual Results
 
@@ -260,6 +306,10 @@ Focus corner: `ss_n40C_1v35`
 | Hold slack | +1.327522 ns | +1.327522 ns |
 
 The predicted and actual timing values closely match.
+
+The setup prediction differs from the actual result by approximately 0.0000031 ns, while the hold prediction differs by approximately 0.0000003 ns.
+
+This close agreement validates the applied setup and hold slack prediction equations for the selected corner.
 
 ## 11. Critical Timing Path Analysis
 
@@ -297,26 +347,38 @@ report_checks -path_delay min -fields {slew cap input_pins fanout}
 | Data required time | -0.2466 ns |
 | Hold slack | +1.3275 ns |
 
-The handwritten setup and hold path drawings, including their timing details, are available in the handwritten documentation PDF.
+The handwritten setup and hold path drawings, including their timing details, are available in the handwritten documentation.
 
 ## 12. Temperature Inversion Analysis
 
-The custom setup slack was compared at two PVT corners.
+The custom setup slack was compared at two slow-process PVT corners.
 
 | PVT Corner | Custom Setup Slack |
 |---|---:|
-| `ss_100C_1v60` | -6.158359 ns |
-| `ss_n40C_1v28` | -60.787444 ns |
+| `ss_100C_1v60` | -6.1584 ns |
+| `ss_n40C_1v76` | -4.8378 ns |
 
-The `ss_n40C_1v28` corner has worse setup slack.
+The `ss_100C_1v60` corner has worse setup slack because its value is more negative.
 
-At low temperatures, increased threshold voltage under certain operating conditions can reduce transistor drive strength and increase propagation delay. The lower supply voltage also contributes to slower operation.
+The difference in setup slack is 1.3206 ns.
 
-The combined effects of temperature and supply voltage influence the timing performance.
+In advanced semiconductor technologies, temperature inversion can occur under certain operating conditions. Normally, lower temperature improves carrier mobility. However, increased threshold voltage at lower temperatures can reduce transistor drive strength and increase propagation delay.
+
+In this comparison, the `ss_n40C_1v76` corner has better setup slack. The higher supply voltage appears to provide a timing benefit that outweighs the temperature-related effect.
+
+However, both temperature and supply voltage change simultaneously, so their individual contributions cannot be isolated from this comparison alone.
 
 ## 13. Conclusion
 
-RTL and GLS outputs matched at the specified checkpoint. STA was performed across 13 PVT corners, and predicted slack closely matched actual results. The analysis demonstrated the impact of PVT variations on timing performance.
+RTL and GLS outputs matched at the specified 69.25 µs checkpoint for the observed `RV_TO_DAC` and `OUT` signals.
+
+Reference and custom Static Timing Analysis were performed across all 13 PVT corners using OpenSTA.
+
+The custom clock period and uncertainty constraints were applied successfully. At the selected `ss_n40C_1v35` corner, the predicted setup slack of -38.543942 ns closely matched the actual value of -38.543939 ns. The predicted hold slack of +1.327522 ns also closely matched the actual result of +1.327522 ns.
+
+The multi-corner results demonstrated how process, supply voltage, and temperature variations influence setup and hold timing behaviour.
+
+This project provided practical experience in RTL synthesis, gate-level simulation, timing constraints, multi-corner STA, critical-path analysis, and timing-result visualization.
 
 ## 14. References
 
