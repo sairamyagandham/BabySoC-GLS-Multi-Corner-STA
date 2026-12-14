@@ -46,21 +46,6 @@ gls_sta_task/
 │   ├── rtl_checkpoint.png
 │   └── gls_checkpoint.png
 │
-├── libs/
-│   ├── sky130_fd_sc_hd__tt_025C_1v80.lib
-│   ├── sky130_fd_sc_hd__ss_100C_1v60.lib
-│   ├── sky130_fd_sc_hd__ss_100C_1v40.lib
-│   ├── sky130_fd_sc_hd__ss_n40C_1v76.lib
-│   ├── sky130_fd_sc_hd__ss_n40C_1v44.lib
-│   ├── sky130_fd_sc_hd__ss_n40C_1v40.lib
-│   ├── sky130_fd_sc_hd__ss_n40C_1v35.lib
-│   ├── sky130_fd_sc_hd__ss_n40C_1v28.lib
-│   ├── sky130_fd_sc_hd__ff_n40C_1v56.lib
-│   ├── sky130_fd_sc_hd__ff_n40C_1v65.lib
-│   ├── sky130_fd_sc_hd__ff_n40C_1v76.lib
-│   ├── sky130_fd_sc_hd__ff_100C_1v65.lib
-│   └── sky130_fd_sc_hd__ff_100C_1v95.lib
-│
 ├── reports/
 │   ├── ss_n40C_1v35_hold.rpt
 │   └── ss_n40C_1v35_setup.rpt
