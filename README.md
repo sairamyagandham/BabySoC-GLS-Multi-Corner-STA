@@ -74,6 +74,9 @@ gls_sta_task/
 ├── post_synth_sim.out
 
 ```
+**Note:** The post-synthesis VCD waveform file is
+not included because of its large file size.
+It is retained locally for GTKWave inspection.
 
 ## 4. GLS and STA Flow
 
